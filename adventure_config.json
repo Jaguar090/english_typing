@@ -1,0 +1,188 @@
+{
+  "maps": {
+    "1": {
+      "name": "はじまりの森",
+      "background": "assets/bg_forest.png",
+      "nodes": [
+        {
+          "id": "1_1",
+          "name": "GOBLIN",
+          "hp": 300,
+          "atc": 20,
+          "isBoss": false,
+          "file": "中1問題集.csv",
+          "sections": ["be動詞 単数","be動詞 複数・否定"],
+          "avatar": "assets/enemy_goblin.png"
+        },
+        {
+          "id": "1_2",
+          "name": "WOLF",
+          "hp": 300,
+          "atc": 20,
+          "isBoss": false,
+          "file": "中1問題集.csv",
+          "sections": ["be動詞 複数・否定"],
+          "avatar": "assets/enemy_wolf.png"
+        },
+        {
+          "id": "1_3",
+          "name": "SKELETON",
+          "hp": 300,
+          "atc": 20,
+          "isBoss": false,
+          "file": "中1問題集.csv",
+          "sections": ["be動詞 疑問"],
+          "avatar": "assets/enemy_skeleton.png"
+        },
+        {
+          "id": "1_4",
+          "name": "DRAGON",
+          "hp": 500,
+          "atc": 30,
+          "isBoss": true,
+          "file": "中1問題集.csv",
+          "sections": ["be動詞 おさらい"],
+          "avatar": "assets/enemy_dragon.png"
+        }
+      ]
+    },
+    "2": {
+      "name": "まほうの洞窟",
+      "background": "assets/bg_cave.png",
+      "nodes": [
+        {
+          "id": "2_1",
+          "name": "SLIME",
+          "hp": 300,
+          "atc": 20,
+          "isBoss": false,
+          "file": "中1問題集.csv",
+          "sections": ["一般動詞"],
+          "avatar": "assets/enemy_slime.png"
+        },
+        {
+          "id": "2_2",
+          "name": "GHOST",
+          "hp": 300,
+          "atc": 20,
+          "isBoss": false,
+          "file": "中1問題集.csv",
+          "sections": ["一般動詞　否定"],
+          "avatar": "assets/enemy_ghost.png"
+        },
+        {
+          "id": "2_3",
+          "name": "ORC",
+          "hp": 300,
+          "atc": 20,
+          "isBoss": false,
+          "file": "中1問題集.csv",
+          "sections": ["一般動詞　疑問"],
+          "avatar": "assets/enemy_orc.png"
+        },
+        {
+          "id": "2_4",
+          "name": "KING ORC",
+          "hp": 500,
+          "atc": 30,
+          "isBoss": true,
+          "file": "中1問題集.csv",
+          "sections": ["一般動詞","一般動詞　否定","一般動詞　疑問"],
+          "avatar": "assets/enemy_kingorc.png"
+        }
+      ]
+    },
+    "3": {
+      "name": "無限の砂漠",
+      "background": "assets/bg_desert.png",
+      "nodes": [
+        {
+          "id": "3_1",
+          "name": "SNAKE",
+          "hp": 300,
+          "atc": 20,
+          "isBoss": false,
+          "file": "中1問題集.csv",
+          "sections": ["一般動詞　三人称単数"],
+          "avatar": "assets/enemy_snake.png"
+        },
+        {
+          "id": "3_2",
+          "name": "SCORPION",
+          "hp": 300,
+          "atc": 20,
+          "isBoss": false,
+          "file": "中1問題集.csv",
+          "sections": ["一般動詞　三人称単数否定"],
+          "avatar": "assets/enemy_scorpion.png"
+        },
+        {
+          "id": "3_3",
+          "name": "MUMMY",
+          "hp": 300,
+          "atc": 20,
+          "isBoss": false,
+          "file": "中1問題集.csv",
+          "sections": ["一般動詞　三人称単数疑問"],
+          "avatar": "assets/enemy_mummy.png"
+        },
+        {
+          "id": "3_4",
+          "name": "FARAOH",
+          "hp": 500,
+          "atc": 30,
+          "isBoss": true,
+          "file": "中1問題集.csv",
+          "sections": ["一般動詞　三人称単数","一般動詞　三人称単数否定","一般動詞　三人称単数疑問"],
+          "avatar": "assets/enemy_faraoh.png"
+        }
+      ]
+    },
+    "4": {
+      "name": "呪われた村",
+      "background": "assets/bg_village.png",
+      "nodes": [
+        {
+          "id": "4_1",
+          "name": "CLOW",
+          "hp": 300,
+          "atc": 20,
+          "isBoss": false,
+          "file": "中1問題集.csv",
+          "sections": ["助動詞(can)"],
+          "avatar": "assets/enemy_clow.png"
+        },
+        {
+          "id": "4_2",
+          "name": "MAD DOG",
+          "hp": 300,
+          "atc": 20,
+          "isBoss": false,
+          "file": "中1問題集.csv",
+          "sections": ["助動詞(can)　否定・疑問"],
+          "avatar": "assets/enemy_mad_dog.png"
+        },
+        {
+          "id": "4_3",
+          "name": "UNDEAD",
+          "hp": 300,
+          "atc": 20,
+          "isBoss": false,
+          "file": "中1問題集.csv",
+          "sections": ["～してくれますか？してもいいですか？"],
+          "avatar": "assets/enemy_undead.png"
+        },
+        {
+          "id": "4_4",
+          "name": "NECROMANCER",
+          "hp": 500,
+          "atc": 30,
+          "isBoss": true,
+          "file": "中1問題集.csv",
+          "sections": ["助動詞(can)","助動詞(can)　否定・疑問","～してくれますか？してもいいですか？"],
+          "avatar": "assets/enemy_necromancer.png"
+        }
+      ]
+    }
+  }
+}

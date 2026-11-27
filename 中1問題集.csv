@@ -1,19 +1,19 @@
 section,japanese,english
-be動詞 単数,ぼくは大阪の出身です,I am from [Osaka].
+be動詞 単数,ぼくは大阪の出身です,I am from Osaka.
 be動詞 単数,あなたは私の先生です,You are my teacher.
-be動詞 単数,かいとは私のクラスメートです,Kaito is my [classmate].
-be動詞 単数,彼女はカナダ出身です,She is from [Canada].
+be動詞 単数,かいとは私のクラスメートです,Kaito is my classmate.
+be動詞 単数,彼女はカナダ出身です,She is from Canada.
 be動詞 単数,彼は私の英語の先生です,He is my English teacher.
 be動詞 単数,これは私のギターです,This is my guitar.
 be動詞 単数,私はゆうとです,I am Yuto
 be動詞 単数,きみは中国の出身だよね,You are from China.
-be動詞 単数,あなたはとても背が高いです,You are very [tall].
+be動詞 単数,あなたはとても背が高いです,You are very tall.
 be動詞 単数,あなたのギターはかっこいいですね,Your guitar is cool.
 be動詞 単数,私の妹は10歳です,My sister is ten years old.
 be動詞 複数・否定,私たちはサッカーファンです,We are soccer fans.
-be動詞 複数・否定,ゆうととかいとはチームメイトです,Yuto and Kaito are [teammates].
+be動詞 複数・否定,ゆうととかいとはチームメイトです,Yuto and Kaito are teammates.
 be動詞 複数・否定,これらは私の本です,These are my books.
-be動詞 複数・否定,彼らは私の両親です,They are my [parents].
+be動詞 複数・否定,彼らは私の両親です,They are my parents.
 be動詞 複数・否定,私はおなかがすいています,I am hungry.
 be動詞 複数・否定,私はおなかがすいていません,I am not hungry.
 be動詞 複数・否定,これは私のかばんではありません,This is not my bag.
@@ -49,3 +49,71 @@ be動詞 おさらい,これはあなたの自転車ですか。ーいいえ、�
 be動詞 おさらい,私の父はパイロットです。,My father is a pilot.
 be動詞 おさらい,彼女はあなたのお姉さんですか。,Is she your sister?
 be動詞 おさらい,カイトと私は親友です。,Kaito and I are good friends.
+一般動詞,私はテニスをします。,I play tennis.
+一般動詞,私たちは英語を勉強します。,We study English.
+一般動詞,私は数学が好きです。,I like math.
+一般動詞,私は夏が好きです。,I like summer.
+一般動詞,私はバイオリンをひきます。,I play the violin.
+一般動詞,彼らは放課後サッカーをします。,They play soccer after school.
+一般動詞,私は音楽が大好きです。,I like music very much.
+一般動詞,私たちは月曜日に理科を勉強します。,We study science on Mondays.
+一般動詞　否定,私はサッカーをしません。,I do not play soccer.
+一般動詞　否定,私はペットを飼っていません。,I do not have any pets.
+一般動詞　否定,私はあの女の子を知りません。,I don't know that girl.
+一般動詞　否定,私は自転車を持っていません。,I do not have a bike.
+一般動詞　否定,私たちは野球をしません。,We do not play baseball.
+一般動詞　否定,あなたはすしが好きではありません。,You don't like sushi.
+一般動詞　否定,私は数学が好きではありません。,I do not like math.
+一般動詞　否定,あなたはピアノをひきません。,You do not play the piano.
+一般動詞　否定,彼らは英語を話しません。,They don't speak English.
+一般動詞　否定,私たちは彼の名前を知りません。,We don't know his name.
+一般動詞　疑問,あなたはテニスをしますか。,Do you play tennis?
+一般動詞　疑問,あなたはペットを飼っていますか。,Do you have any pets?
+一般動詞　疑問,あなたは動物が好きですか。ーはい、好きです。,Do you like animals? - Yes, I do.
+一般動詞　疑問,あなたはギターをひきますか。ーいいえ、ひきません。,Do you play the guitar? - No, I don't.
+一般動詞　疑問,あなたは犬が好きですか。,Do you like dogs?
+一般動詞　疑問,あなたは毎日英語を勉強しますか。ーいいえ、しません。,Do you study English every day? - No, I don't.
+一般動詞　疑問,あなたはペットを飼っていますか。ーはい、飼っています。,Do you have any pets? - Yes, I do.
+一般動詞　三人称単数,コウタは自転車で学校へ行きます。,Kota goes to school by bike.
+一般動詞　三人称単数,メグは放課後バドミントンをします。,Meg plays badminton after school.
+一般動詞　三人称単数,私の祖母は毎日公園へ行きます。,My grandmother goes to the park every day.
+一般動詞　三人称単数,ボブはマンガが好きです。,Bob likes comics.
+一般動詞　三人称単数,彼はマンガ本をたくさん持っています。,He has many comic books.
+一般動詞　三人称単数,私の父はテレビで野球を見ます。,My father watches baseball on TV.
+一般動詞　三人称単数,ケビンは週末に日本語を勉強します。,[Kevin] studies Japanese on weekends.
+一般動詞　三人称単数否定,リョウはサッカーをしません。,Ryo does not play soccer.
+一般動詞　三人称単数否定,ジムは日本語を話しません。,Jim does not speak Japanese.
+一般動詞　三人称単数否定,ミユは冬が好きではありません。,Miyu doesn't like winter.
+一般動詞　三人称単数否定,彼はすしを食べません。,He does not eat sushi.
+一般動詞　三人称単数否定,私の父は車を持っていません。,My father doesn't have a car.
+一般動詞　三人称単数否定,エマは数学が好きではありません。,[Emma] doesn't like math.
+一般動詞　三人称単数否定,私の弟はニンジンを食べません。,My brother does not eat carrots.
+一般動詞　三人称単数否定,彼女はスポーツが好きではありません。,She does not like sports.
+一般動詞　三人称単数否定,ケントはテレビゲームをしません。,[Kent] doesn't play video games.
+一般動詞　三人称単数疑問,エイミーはピアノをひきますか。,Does Amy play the piano?
+一般動詞　三人称単数疑問,あなたのお父さんは料理をしますか。,Does your father cook?
+一般動詞　三人称単数疑問,ベッキーはスポーツが好きですか。ーはい、好きです。,Does [Becky] like sports? - Yes, she does. 
+一般動詞　三人称単数疑問,ブラウン先生は日本語を話しますか。ーいいえ、話しません。,Does [Mr. Brown] speak Japanese? - No, he doesn't.
+一般動詞　三人称単数疑問,ケビンはJポップが好きですか。,Does [Kevin] like J-pop?
+一般動詞　三人称単数疑問,トムはすしを食べますか。ーはい、食べます。,Does Tom eat sushi? - Yes, he does.
+助動詞(can),私は英語を話すことができます。,I can speak English.
+助動詞(can),私は日本語を話すことができます。,I can speak Japanese.
+助動詞(can),ソウタはギターをひくことができます。,Sota can play the guitar.
+助動詞(can),私はテニスをすることができます。,I can play tennis.
+助動詞(can),ユイは上手に歌うことができます。,Yui can sing well.
+助動詞(can),私の弟は泳ぐことができます。,My brother can swim.
+助動詞(can)　否定・疑問,私の弟は泳ぐことができません。,My brother cannot swim.
+助動詞(can)　否定・疑問,メグは日本語を読むことができますか。ーはい、できます,Can Meg read Japanese? -Yes, she can.
+助動詞(can)　否定・疑問,私は速く泳ぐことができません。,I can't swim fast.
+助動詞(can)　否定・疑問,あなたは中国語を読むことができますか。ーいいえ、できません。,Can you read Chinese? - No, I can't.
+助動詞(can)　否定・疑問,私のおじいちゃんはコンピュータを使うことができません。,My grandpa can't use a computer.
+～してくれますか？してもいいですか？,私を手伝ってくれますか。ーいいですよ。,Can you help me? -Sure. / OK. /All right.
+～してくれますか？してもいいですか？,ここに座ってもいいですか。ー悪いけど、だめです。,Can I sit here? -Sorry, you can't.
+～してくれますか？してもいいですか？,窓を開けてくれますか。,Can you open the window?
+～してくれますか？してもいいですか？,このいすを使ってもいいですか。,Can I use this chair?
+～してくれますか？してもいいですか？,7時に電話してくれますか。,Can you call me at seven?
+～してくれますか？してもいいですか？,このプリンを食べてもいいですか。,Can I eat this pudding?
+～してくれますか？してもいいですか？,宿題を手伝ってくれますか。,Can you help me with my homework?
+
+
+
