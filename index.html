@@ -143,8 +143,8 @@
         #file-display-name { font-size: 0.95rem; color: #555; font-weight: bold; }
         #restore-msg { font-size: 0.9rem; color: #0277bd; font-weight: bold; margin-top: 8px; min-height: 1.2rem; }
 
-        #voice-toggle { transform: scale(1.5); margin-right: 10px; cursor: pointer; }
-        label:has(#voice-toggle) { font-weight: bold; color: #555; }
+        #voice-toggle, #se-toggle { transform: scale(1.5); margin-right: 10px; cursor: pointer; }
+        label:has(#voice-toggle), label:has(#se-toggle) { font-weight: bold; color: #555; cursor: pointer; }
 
         #screen-game {
             background-color: var(--chalkboard-bg);
@@ -198,7 +198,6 @@
             75% { transform: translateX(5px); }
         }
 
-        /* 戦闘演出用アニメーション */
         @keyframes screenHeavyShake {
             0%, 100% { transform: translate(0, 0); }
             15% { transform: translate(-10px, 6px); }
@@ -374,6 +373,11 @@
             border-width: 5px;
             border-radius: 20px;
         }
+        body.theme-dark-fantasy .map-node.boss.locked {
+            border-color: #4a5568;
+            opacity: 0.45;
+            animation: none;
+        }
         body.theme-dark-fantasy .node-name {
             background: rgba(10, 12, 16, 0.85);
             color: #cfd8dc;
@@ -382,6 +386,10 @@
             background: #b71c1c;
             color: #fff;
             text-shadow: 0 0 5px #ff5252;
+        }
+        body.theme-dark-fantasy .map-node.boss.locked .node-boss-label {
+            background: #4a5568;
+            text-shadow: none;
         }
 
         @keyframes pulseCrimson {
@@ -491,6 +499,15 @@
         body.theme-dark-fantasy .r-l, body.theme-dark-fantasy .r-r { background-color: #4a4529; }
         body.theme-dark-fantasy .m-l, body.theme-dark-fantasy .m-r { background-color: #27432b; }
         body.theme-dark-fantasy .i-l, body.theme-dark-fantasy .i-r { background-color: #213c4e; }
+
+        #bonus-result-msg {
+            min-height: 2rem;
+            margin-top: 15px;
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: #c5a059;
+            text-shadow: 0 0 10px rgba(197, 160, 89, 0.6), 1px 1px 3px #000;
+        }
     </style>
 </head>
 <body>
@@ -528,8 +545,9 @@
                     <option value="">-- 問題を選択 --</option>
                 </select>
             </div>
-            <div class="row">
+            <div class="row" style="gap: 25px;">
                 <label><input type="checkbox" id="voice-toggle"> 音声再生あり</label>
+                <label><input type="checkbox" id="se-toggle" checked> 効果音あり</label>
             </div>
             <div class="row">
                 <button id="btn-normal" class="mode-btn" disabled>NORMAL</button>
@@ -596,10 +614,11 @@
         <h2>🌟 試練の報酬 🌟</h2>
         <p style="font-weight: bold; font-size: 1.2rem;">古の力を授けよう。強化する魂を選べ</p>
         <div class="menu-section" style="max-width: 500px; margin: 20px auto; display: flex; flex-direction: column; gap: 15px;">
-            <button id="btn-bonus-hp" class="mode-btn" style="background: #b71c1c; color: white; width: 100%;">生命力の覚醒 (最大HP +30)</button>
-            <button id="btn-bonus-mag" class="mode-btn" style="background: #e65100; color: white; width: 100%;">魔力の覚醒 (詠唱力 MAG +1)</button>
-            <button id="btn-bonus-def" class="mode-btn" style="background: #00695c; color: white; width: 100%;">金剛の加護 (結界力 DEF +1)</button>
+            <button id="btn-bonus-hp" class="mode-btn bonus-choice-btn" style="background: #b71c1c; color: white; width: 100%;">生命力の覚醒 (最大HP +30)</button>
+            <button id="btn-bonus-mag" class="mode-btn bonus-choice-btn" style="background: #e65100; color: white; width: 100%;">魔力の覚醒 (詠唱力 MAG +1)</button>
+            <button id="btn-bonus-def" class="mode-btn bonus-choice-btn" style="background: #00695c; color: white; width: 100%;">金剛の加護 (結界力 DEF +1)</button>
         </div>
+        <div id="bonus-result-msg"></div>
     </div>
 
     <!-- ゲーム画面 / バトル画面 -->
@@ -608,7 +627,7 @@
         <div id="adventure-battle-header" class="hidden">
             <div class="battle-info-panel">
                 <div>敵: <span id="adv-enemy-name" style="color:#ff8a80;">ゴブリン</span> (HP: <span id="adv-enemy-hp">50</span>/<span id="adv-enemy-maxhp">50</span>)</div>
-                <div>自分: HP <span id="adv-player-hp" style="color:#69f0ae;">500</span>/<span id="adv-player-maxhp">500</span> (MAG:+<span id="adv-player-mag">0</span>, DEF:+<span id="adv-player-def">0</span>)</div>
+                <div><span id="adv-player-name" style="color:#c5a059;">魔導士</span>: HP <span id="adv-player-hp" style="color:#69f0ae;">500</span>/<span id="adv-player-maxhp">500</span> (MAG:+<span id="adv-player-mag">0</span>, DEF:+<span id="adv-player-def">0</span>)</div>
             </div>
             <div id="adv-battle-log" class="battle-log">深淵の敵と遭遇した。タイピングで言霊を紡ぎ、討ち払え！</div>
         </div>
@@ -638,13 +657,128 @@
 
 <script>
 // ==========================================
-// ★ デバッグログの表示切り替えフラグ
-// true: 詳細表示 / false: 非表示
+// ★ 設定パラメータ
 // ==========================================
-const ENABLE_DEBUG_LOG = false;
+const ENABLE_DEBUG_LOG = false;        // デバッグログ表示 (true / false)
+const BOSS_REPEAT_BONUS_COUNT = 10;    // 同一BOSS討伐での再パワーアップ規定回数
 
 const STD_LIST_PATH = "./standard_files.csv";
 const CONFIG = { TIME_PER_CHAR: 3, BASE_SCORE: 5, COMBO_BONUS: 1, SPEECH_RATE: 0.9, MAX_MISS: 3 };
+
+// ==========================================
+// ★ Web Audio API 効果音（SE）エンジン
+// ==========================================
+const SE = (() => {
+    let ctx = null;
+    let noiseBuffer = null;
+
+    function isEnabled() {
+        const toggle = document.getElementById('se-toggle');
+        return !toggle || toggle.checked;
+    }
+
+    function getCtx() {
+        if (!isEnabled()) return null;
+        if (!ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume();
+        return ctx;
+    }
+
+    function getNoiseBuffer(c) {
+        if (!noiseBuffer) {
+            const bufferSize = c.sampleRate * 1.0;
+            noiseBuffer = c.createBuffer(1, bufferSize, c.sampleRate);
+            const data = noiseBuffer.getChannelData(0);
+            for (let i = 0; i < bufferSize; i++) {
+                data[i] = Math.random() * 2 - 1;
+            }
+        }
+        return noiseBuffer;
+    }
+
+    function playTone(freq, type, duration, vol = 0.15, slideFreq = null) {
+        const c = getCtx();
+        if (!c) return;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, c.currentTime);
+        if (slideFreq) {
+            osc.frequency.exponentialRampToValueAtTime(slideFreq, c.currentTime + duration);
+        }
+        gain.gain.setValueAtTime(vol, c.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, c.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start();
+        osc.stop(c.currentTime + duration);
+    }
+
+    // 炎魔法の攻撃音（ノイズ＋ローパスフィルタのスイープ）
+    function playFire(duration = 0.42, vol = 0.35, startFreq = 1600, endFreq = 180) {
+        const c = getCtx();
+        if (!c) return;
+        const now = c.currentTime;
+
+        const src = c.createBufferSource();
+        src.buffer = getNoiseBuffer(c);
+
+        const filter = c.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.Q.setValueAtTime(1.8, now);
+        filter.frequency.setValueAtTime(startFreq, now);
+        filter.frequency.exponentialRampToValueAtTime(endFreq, now + duration);
+
+        const gain = c.createGain();
+        gain.gain.setValueAtTime(0.01, now);
+        gain.gain.linearRampToValueAtTime(vol, now + 0.04); // ボワッという立ち上がり
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(c.destination);
+
+        src.start(now);
+        src.stop(now + duration);
+    }
+
+    return {
+        type: () => playTone(680, 'triangle', 0.06, 0.12, 920),
+        miss: () => playTone(140, 'sawtooth', 0.16, 0.18, 90),
+        guard: () => {
+            playTone(880, 'sine', 0.25, 0.18, 1320);
+            setTimeout(() => playTone(1320, 'triangle', 0.25, 0.14), 50);
+        },
+        attack: () => {
+            // 炎魔法（ボワッ！ゴォッ！）
+            playFire(0.42, 0.38, 1800, 180);
+            playTone(180, 'triangle', 0.22, 0.18, 65);
+        },
+        crit: () => {
+            // 爆炎魔法（ドゴォォン！）
+            playFire(0.68, 0.55, 2800, 120);
+            playTone(140, 'sawtooth', 0.45, 0.25, 40);
+            setTimeout(() => playTone(880, 'triangle', 0.25, 0.16, 1320), 60);
+        },
+        damage: () => {
+            playTone(130, 'sawtooth', 0.28, 0.24, 55);
+        },
+        enemyCrit: () => {
+            playTone(160, 'sawtooth', 0.15, 0.26, 70);
+            setTimeout(() => playTone(110, 'square', 0.35, 0.28, 40), 110);
+        },
+        victory: () => {
+            const notes = [523.25, 659.25, 783.99, 1046.50];
+            notes.forEach((n, idx) => {
+                setTimeout(() => playTone(n, 'triangle', idx === 3 ? 0.45 : 0.14, 0.2), idx * 110);
+            });
+        },
+        select: () => playTone(520, 'sine', 0.1, 0.15, 780)
+    };
+})();
 
 let adventureMaps = {};
 
@@ -668,7 +802,10 @@ let advState = {
     defUsesLeft: 0,
     clearedEnemies: {},
     clearedBosses: {},
-    isComingSoon: false
+    bossDefeatCounts: {},
+    unlockedMaps: [1],
+    isComingSoon: false,
+    nextTargetNodeIdx: null
 };
 
 const fingerMap = {
@@ -685,6 +822,7 @@ const el = {
     catSelect: document.getElementById('category-select'),
     stdFileSelect: document.getElementById('standard-file-select'),
     voiceToggle: document.getElementById('voice-toggle'),
+    seToggle: document.getElementById('se-toggle'),
     radioSources: document.querySelectorAll('input[name="csv-source"]'),
     localUi: document.getElementById('local-file-ui'),
     serverUi: document.getElementById('server-file-ui'),
@@ -710,7 +848,18 @@ function setDarkFantasyTheme(enable) {
     }
 }
 
-// 戦闘演出エフェクト（画面振動・フラッシュ・ダメージポップアップ）
+function clearBattleFX() {
+    const gameScreen = document.getElementById('screen-game');
+    const fxOverlay = document.getElementById('battle-fx-overlay');
+    if (gameScreen) {
+        gameScreen.classList.remove('battle-shake');
+        gameScreen.querySelectorAll('.dmg-popup').forEach(p => p.remove());
+    }
+    if (fxOverlay) {
+        fxOverlay.className = '';
+    }
+}
+
 function triggerBattleFX(type, text) {
     const gameScreen = document.getElementById('screen-game');
     const fxOverlay = document.getElementById('battle-fx-overlay');
@@ -742,7 +891,7 @@ function showDamagePopup(text, cssClass) {
     div.className = `dmg-popup ${cssClass}`;
     div.textContent = text;
     gameScreen.appendChild(div);
-    setTimeout(() => div.remove(), 1350);
+    setTimeout(() => { if (div.parentNode) div.remove(); }, 1350);
 }
 
 async function init() {
@@ -797,6 +946,7 @@ async function loadAdventureMapConfigJson() {
 function restoreState() {
     const d = sessionStorage.getItem('typing_csv_data');
     const v = sessionStorage.getItem('typing_voice');
+    const se = sessionStorage.getItem('typing_se');
     const c = sessionStorage.getItem('typing_cat');
     const s = sessionStorage.getItem('typing_source');
     const sf = sessionStorage.getItem('typing_std_file');
@@ -816,6 +966,7 @@ function restoreState() {
         if(c) { el.catSelect.value = c; state.selectedCategory = c; }
     }
     if (v !== null) el.voiceToggle.checked = (v === 'true');
+    if (se !== null) el.seToggle.checked = (se === 'true');
     updateModeButtons();
 }
 
@@ -910,16 +1061,20 @@ el.voiceToggle.addEventListener('change', () => {
     sessionStorage.setItem('typing_voice', el.voiceToggle.checked);
 });
 
+el.seToggle.addEventListener('change', () => {
+    sessionStorage.setItem('typing_se', el.seToggle.checked);
+});
+
 document.querySelectorAll('.mode-btn').forEach(btn => {
     if (['btn-normal', 'btn-advanced', 'btn-dictation'].includes(btn.id)) {
         btn.onclick = () => {
             advState.inAdventure = false;
             setDarkFantasyTheme(false);
+            clearBattleFX();
 
             document.getElementById('adventure-battle-header').classList.add('hidden');
             document.getElementById('normal-stats-bar').classList.remove('hidden');
             
-            // 音声出力ありの時のみ「Spaceキーでもう一度音声をきけるよ」を表示
             const instSub = document.getElementById('game-instruction-sub');
             if (el.voiceToggle.checked) {
                 instSub.classList.remove('hidden');
@@ -998,7 +1153,6 @@ function nextQuestion() {
     state.timerMax = Math.max(tCount * CONFIG.TIME_PER_CHAR, 5);
     state.timer = state.timerMax;
 
-    // アドベンチャーモード以外で「音声再生あり」がオンなら、ADVANCEDでも問題開始時に出力
     if (!advState.inAdventure && el.voiceToggle.checked) {
         speak(q.eng.replace(/\[|\]/g, ''));
     }
@@ -1034,6 +1188,7 @@ function handleAdventureTimeOut() {
     const penaltyDmg = Math.round(advState.currentEnemy.atc + (uncompletedCount * 2) + (state.missInCurrent * 5));
     advState.playerHp = Math.max(0, advState.playerHp - penaltyDmg);
     
+    SE.damage();
     triggerBattleFX('enemy-hit', `-${penaltyDmg}`);
     updateAdvBattleUI();
     
@@ -1060,6 +1215,19 @@ function handleAdventureTimeOut() {
 }
 
 window.addEventListener('keydown', (e) => {
+    // 1. MAP画面表示中：スペースキーで点滅中（current）の次の敵へ遷移
+    if (!el.screens.map.classList.contains('hidden')) {
+        if (e.code === 'Space') {
+            e.preventDefault();
+            if (advState.nextTargetNodeIdx !== null && advSaveData) {
+                SE.select();
+                startAdventureBattle(advSaveData.currentMapNo, advState.nextTargetNodeIdx);
+            }
+        }
+        return;
+    }
+
+    // 2. ゲーム／バトル画面表示中
     if (!el.screens.game.classList.contains('hidden')) {
         if (e.code === 'Space') { 
             if (!advState.inAdventure && el.voiceToggle.checked) {
@@ -1073,6 +1241,7 @@ window.addEventListener('keydown', (e) => {
         const box = targets[state.inputIdx];
 
         if (e.key.toLowerCase() === box.dataset.char) {
+            SE.type();
             box.classList.remove('hint', 'error-mark', 'def-guard'); 
             box.classList.add('correct');
             box.textContent = box.dataset.display; 
@@ -1093,6 +1262,7 @@ window.addEventListener('keydown', (e) => {
 
         } else if (/[a-zA-Z]/.test(e.key)) {
             if (advState.inAdventure && advState.defUsesLeft > 0) {
+                SE.guard();
                 advState.defUsesLeft--;
                 defTriggerCount++;
                 box.classList.remove('error-mark');
@@ -1100,6 +1270,7 @@ window.addEventListener('keydown', (e) => {
                 setTimeout(() => box.classList.remove('error-anim'), 200);
                 document.getElementById('adv-battle-log').innerHTML = `<span style="color:#00e5ff;">🛡️ ルーンバリアが言霊の乱れを防いだ！（残り結界:<b>${advState.defUsesLeft}</b>）</span>`;
             } else {
+                SE.miss();
                 state.missInCurrent++;
                 state.combo = 0; 
                 if(!advState.inAdventure) el.displayCombo.textContent = 0;
@@ -1128,7 +1299,6 @@ function handleAdventureTurnEnd(isCompleted) {
 
     let baseDmg = timeRemaining * (1 + (effectiveMag * 0.1));
 
-    // 会心の一撃 (5%確率で2倍)
     let isCritical = (Math.random() < 0.05);
     if (isCritical) {
         baseDmg *= 2;
@@ -1137,11 +1307,11 @@ function handleAdventureTurnEnd(isCompleted) {
     let finalUserDmg = Math.round(baseDmg);
     advState.enemyCurrentHp = Math.max(0, advState.enemyCurrentHp - finalUserDmg);
 
-    // 攻撃エフェクト発動
+    // 炎攻撃SEと視覚エフェクト
+    if (isCritical) SE.crit(); else SE.attack();
     triggerBattleFX(isCritical ? 'player-crit' : 'player-hit', isCritical ? `CRITICAL! -${finalUserDmg}` : `-${finalUserDmg}`);
 
     let enemyAtc = advState.currentEnemy.atc;
-    // 痛恨の一撃 (5%確率で2倍)
     let isEnemyCritical = (Math.random() < 0.05);
     if (isEnemyCritical) enemyAtc *= 2;
 
@@ -1151,10 +1321,11 @@ function handleAdventureTurnEnd(isCompleted) {
     let isEnemyDefeated = (advState.enemyCurrentHp <= 0);
     if (isEnemyDefeated) {
         totalEnemyDmg = 0;
+        setTimeout(() => SE.victory(), 350);
     } else {
         advState.playerHp = Math.max(0, advState.playerHp - totalEnemyDmg);
-        // 反撃エフェクト（少し遅らせて発動）
         setTimeout(() => {
+            if (isEnemyCritical) SE.enemyCrit(); else SE.damage();
             triggerBattleFX(isEnemyCritical ? 'enemy-crit' : 'enemy-hit', isEnemyCritical ? `痛恨! -${totalEnemyDmg}` : `-${totalEnemyDmg}`);
         }, 450);
     }
@@ -1178,12 +1349,18 @@ function handleAdventureTurnEnd(isCompleted) {
     updateAdvBattleUI();
 
     if (isEnemyDefeated) {
-        setTimeout(() => handleBattleWin(), 2000);
+        setTimeout(() => {
+            clearBattleFX();
+            handleBattleWin();
+        }, 1600);
         return;
     }
 
     if (advState.playerHp <= 0) {
-        setTimeout(() => handleGameOver(), 2000);
+        setTimeout(() => {
+            clearBattleFX();
+            handleGameOver();
+        }, 1800);
         return;
     }
 
@@ -1236,6 +1413,8 @@ const INIT_ADV_STATE = {
     defUsesLeft: 0,
     clearedEnemies: {},
     clearedBosses: {},
+    bossDefeatCounts: {},
+    unlockedMaps: [1],
     isComingSoon: false
 };
 
@@ -1246,24 +1425,27 @@ el.screens.map = document.getElementById('screen-map');
 el.screens.bonus = document.getElementById('screen-bonus');
 
 function loadAdvSave() {
-    const saved = localStorage.getItem('adv_save_v6');
+    const saved = localStorage.getItem('adv_save_v7');
     if (saved) {
         advSaveData = JSON.parse(saved);
         if (advSaveData.playerAtc !== undefined && advSaveData.playerMag === undefined) {
             advSaveData.playerMag = advSaveData.playerAtc;
         }
+        if (!advSaveData.bossDefeatCounts) advSaveData.bossDefeatCounts = {};
+        if (!advSaveData.unlockedMaps) advSaveData.unlockedMaps = [1];
     } else {
         advSaveData = { ...INIT_ADV_STATE, userName: "" };
     }
 }
 
 function saveAdvSave() {
-    localStorage.setItem('adv_save_v6', JSON.stringify(advSaveData));
+    localStorage.setItem('adv_save_v7', JSON.stringify(advSaveData));
 }
 
 function showMap() {
     if (!advSaveData) return;
     setDarkFantasyTheme(true);
+    clearBattleFX();
     
     document.getElementById('map-player-name').textContent = advSaveData.userName || "魔導士";
     document.getElementById('map-player-hp').textContent = advSaveData.playerHp;
@@ -1298,6 +1480,7 @@ function showMap() {
     container.innerHTML = '';
     
     let isPreviousCleared = true;
+    advState.nextTargetNodeIdx = null;
     
     mapData.nodes.forEach((enemy, idx) => {
         const isCleared = clearedList.includes(enemy.id);
@@ -1306,9 +1489,16 @@ function showMap() {
         const node = document.createElement('div');
         node.className = `map-node ${enemy.isBoss ? 'boss' : ''}`;
         
-        if (isCleared) node.classList.add('cleared');
-        else if (isUnlocked) node.classList.add('current');
-        else node.classList.add('locked');
+        if (isCleared) {
+            node.classList.add('cleared');
+        } else if (isUnlocked) {
+            node.classList.add('current');
+            if (advState.nextTargetNodeIdx === null) {
+                advState.nextTargetNodeIdx = idx;
+            }
+        } else {
+            node.classList.add('locked');
+        }
         
         let innerHtml = '';
         if (enemy.isBoss) innerHtml += '<div class="node-boss-label">BOSS</div>';
@@ -1324,6 +1514,7 @@ function showMap() {
         
         if (isUnlocked || isCleared) {
             node.addEventListener('click', () => {
+                SE.select();
                 startAdventureBattle(currentMapId, idx);
             });
         }
@@ -1332,16 +1523,22 @@ function showMap() {
         if (!isCleared) isPreviousCleared = false;
     });
 
-    // 最終MAPかどうかの判定（数値ベースで最大マップ番号を取得）
     const mapKeys = Object.keys(adventureMaps).map(Number);
     const maxMapNo = Math.max(...mapKeys);
     
-    // 最終MAPの雑魚敵（ボス以外）がすべて撃破されているか
     const nonBossNodes = mapData.nodes.filter(n => !n.isBoss);
     const allNonBossCleared = nonBossNodes.every(n => clearedList.includes(n.id));
 
+    const nextMapNo = Number(currentMapId) + 1;
+    if (allNonBossCleared && nextMapNo <= maxMapNo) {
+        if (!advSaveData.unlockedMaps.includes(nextMapNo)) {
+            advSaveData.unlockedMaps.push(nextMapNo);
+            saveAdvSave();
+        }
+    }
+
     const banner = document.getElementById('coming-soon-banner');
-    if (Number(currentMapId) === maxMapNo && allNonBossCleared) {
+    if (Number(currentMapId) === maxMapNo && (allNonBossCleared || advSaveData.isComingSoon)) {
         banner.innerHTML = `<span style="color: #c5a059; font-size: 1.4rem; font-weight: bold; text-shadow: 0 0 10px #c5a059, 2px 2px 4px #000;">✨ 冒険はつづく… Coming Soon! ✨</span>`;
     } else {
         banner.innerHTML = '';
@@ -1358,7 +1555,8 @@ function showMap() {
         btnPrev.style.background = "#212121";
     }
 
-    if (allNonBossCleared && currentMapId < maxMapNo) {
+    const canAdvanceNextMap = (allNonBossCleared || advSaveData.unlockedMaps.includes(nextMapNo)) && currentMapId < maxMapNo;
+    if (canAdvanceNextMap) {
         btnNext.disabled = false;
         btnNext.style.background = "#2e7d32";
     } else {
@@ -1370,6 +1568,7 @@ function showMap() {
 }
 
 async function startAdventureBattle(mapNo, nodeIdx) {
+    clearBattleFX();
     const mapData = adventureMaps[mapNo];
     const enemy = mapData.nodes[nodeIdx];
     
@@ -1440,10 +1639,26 @@ function updateAdvBattleUI() {
     document.getElementById('adv-enemy-name').textContent = advState.currentEnemy.name;
     document.getElementById('adv-enemy-hp').textContent = advState.enemyCurrentHp;
     document.getElementById('adv-enemy-maxhp').textContent = advState.currentEnemy.hp;
+    document.getElementById('adv-player-name').textContent = (advSaveData && advSaveData.userName) ? advSaveData.userName : "魔導士";
     document.getElementById('adv-player-hp').textContent = advState.playerHp;
     document.getElementById('adv-player-maxhp').textContent = advState.playerMaxHp;
     document.getElementById('adv-player-mag').textContent = advState.playerMag;
     document.getElementById('adv-player-def').textContent = advState.playerDef;
+}
+
+function showBonusScreen() {
+    document.getElementById('bonus-result-msg').textContent = "";
+    document.querySelectorAll('.bonus-choice-btn').forEach(b => b.disabled = false);
+    showScreen('bonus');
+}
+
+function completeBonusChoice(msgText) {
+    SE.victory();
+    document.querySelectorAll('.bonus-choice-btn').forEach(b => b.disabled = true);
+    document.getElementById('bonus-result-msg').textContent = msgText;
+    setTimeout(() => {
+        showMap();
+    }, 1500);
 }
 
 function handleBattleWin() {
@@ -1462,15 +1677,26 @@ function handleBattleWin() {
     advState.playerHp = Math.min(advState.playerMaxHp, advState.playerHp + healAmount);
     
     advSaveData.playerHp = advState.playerHp;
-    saveAdvSave();
 
-    if (enemy.isBoss && !advSaveData.clearedBosses[enemy.id]) {
-        advSaveData.clearedBosses[enemy.id] = true;
-        saveAdvSave();
-        showScreen('bonus');
-        return;
+    if (enemy.isBoss) {
+        if (!advSaveData.bossDefeatCounts[enemy.id]) {
+            advSaveData.bossDefeatCounts[enemy.id] = 0;
+        }
+        advSaveData.bossDefeatCounts[enemy.id] += 1;
+        const count = advSaveData.bossDefeatCounts[enemy.id];
+
+        const isFirstDefeat = !advSaveData.clearedBosses[enemy.id];
+        const isRepeatMilestone = (count % BOSS_REPEAT_BONUS_COUNT === 0);
+
+        if (isFirstDefeat || isRepeatMilestone) {
+            advSaveData.clearedBosses[enemy.id] = true;
+            saveAdvSave();
+            showBonusScreen();
+            return;
+        }
     }
 
+    saveAdvSave();
     checkAllMapsCleared();
     showMap();
 }
@@ -1481,7 +1707,6 @@ function checkAllMapsCleared() {
     let lastMap = adventureMaps[lastMapNo];
     let clearedLastMap = advSaveData.clearedEnemies[lastMapNo] || [];
     
-    // 最終MAPの雑魚敵（ボス以外）3体をすべて倒したらComing Soonフラグを立てる
     let nonBossNodes = lastMap.nodes.filter(n => !n.isBoss);
     let allNonBossCleared = nonBossNodes.every(n => clearedLastMap.includes(n.id));
     if (allNonBossCleared) {
@@ -1495,11 +1720,7 @@ function handleGameOver() {
     
     setTimeout(() => {
         const currentMapNo = advState.currentMapNo;
-        if (advSaveData.clearedEnemies[currentMapNo]) {
-            const mapNodes = adventureMaps[currentMapNo].nodes;
-            const bossNodeId = mapNodes[mapNodes.length - 1].id;
-            advSaveData.clearedEnemies[currentMapNo] = advSaveData.clearedEnemies[currentMapNo].filter(id => id === bossNodeId);
-        }
+        advSaveData.clearedEnemies[currentMapNo] = [];
         
         advSaveData.playerHp = advSaveData.playerMaxHp;
         saveAdvSave();
@@ -1509,6 +1730,7 @@ function handleGameOver() {
 }
 
 document.getElementById('btn-adventure').addEventListener('click', () => {
+    SE.select();
     loadAdvSave();
     if (!advSaveData.userName) {
         setDarkFantasyTheme(true);
@@ -1522,6 +1744,7 @@ document.getElementById('btn-register-submit').addEventListener('click', () => {
     const nameInput = document.getElementById('reg-username').value.trim();
     if (!nameInput) return alert("名を刻め");
     
+    SE.select();
     advSaveData = {
         userName: nameInput,
         playerHp: 500,
@@ -1531,6 +1754,8 @@ document.getElementById('btn-register-submit').addEventListener('click', () => {
         currentMapNo: 1,
         clearedEnemies: {},
         clearedBosses: {},
+        bossDefeatCounts: {},
+        unlockedMaps: [1],
         isComingSoon: false
     };
     saveAdvSave();
@@ -1544,6 +1769,7 @@ document.getElementById('btn-reg-cancel').addEventListener('click', () => {
 
 document.getElementById('btn-prev-map').addEventListener('click', () => {
     if (advSaveData.currentMapNo > 1) {
+        SE.select();
         advSaveData.currentMapNo--;
         saveAdvSave();
         showMap();
@@ -1554,6 +1780,7 @@ document.getElementById('btn-next-map').addEventListener('click', () => {
     const mapKeys = Object.keys(adventureMaps).map(Number);
     const maxMap = Math.max(...mapKeys);
     if (advSaveData.currentMapNo < maxMap) {
+        SE.select();
         advSaveData.currentMapNo++;
         saveAdvSave();
         showMap();
@@ -1569,37 +1796,34 @@ document.getElementById('btn-bonus-hp').addEventListener('click', () => {
     advSaveData.playerMaxHp += 30;
     advSaveData.playerHp = advSaveData.playerMaxHp;
     saveAdvSave();
-    alert("生命力が満ち、最大HPが 30 増えた！");
-    showMap();
+    completeBonusChoice("生命力が満ち、最大HPが 30 増えた！");
 });
 
 document.getElementById('btn-bonus-mag').addEventListener('click', () => {
     if (advSaveData.playerMag < 5) {
         advSaveData.playerMag++;
         saveAdvSave();
-        alert("魔力が満ち、詠唱力(MAG)が 1 増えた！");
+        completeBonusChoice("魔力が満ち、詠唱力(MAG)が 1 増えた！");
     } else {
-        alert("これ以上MAGは上げられない！（上限+5）");
+        completeBonusChoice("これ以上MAGは上げられない！（上限+5）");
     }
-    showMap();
 });
 
 document.getElementById('btn-bonus-def').addEventListener('click', () => {
     if (advSaveData.playerDef < 5) {
         advSaveData.playerDef++;
         saveAdvSave();
-        alert("金剛の加護を得て、結界力(DEF)が 1 増えた！");
+        completeBonusChoice("金剛の加護を得て、結界力(DEF)が 1 増えた！");
     } else {
-        alert("これ以上DEFは上げられない！（上限+5）");
+        completeBonusChoice("これ以上DEFは上げられない！（上限+5）");
     }
-    showMap();
 });
 
 document.getElementById('btn-delete-save').addEventListener('click', () => {
-    if (!localStorage.getItem('adv_save_v6')) return alert("削除する冒険の記録がありません。");
+    if (!localStorage.getItem('adv_save_v7')) return alert("削除する冒険の記録がありません。");
     
     if (confirm("本当に冒険の記録をすべて削除しますか？\n（この操作は取り消せません）")) {
-        localStorage.removeItem('adv_save_v6');
+        localStorage.removeItem('adv_save_v7');
         advSaveData = null;
         alert("冒険の記録を削除しました。");
         location.reload();
