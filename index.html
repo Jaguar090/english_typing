@@ -140,6 +140,8 @@
             box-shadow: 0 5px 0 #455a64;
         }
         #file-input { position: absolute; left: 0; top: 0; opacity: 0; width: 140px; cursor: pointer; }
+        #file-input { position: absolute; left: 0; top: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer;
+}
         #file-display-name { font-size: 0.95rem; color: #555; font-weight: bold; }
         #restore-msg { font-size: 0.9rem; color: #0277bd; font-weight: bold; margin-top: 8px; min-height: 1.2rem; }
 
@@ -1005,17 +1007,22 @@ el.stdFileSelect.addEventListener('change', async () => {
 });
 
 el.fileInput.addEventListener('change', (e) => {
-    const files = e.target.files[0];
-    if (!files || files.length === 0) return;
-    el.fileNameDisp.textContent = files[0].name;
+    const file = e.target.files[0];
+    if (!file) return;
+
+    el.restoreMsg.textContent = "";
+    el.fileNameDisp.textContent = file.name;
+    state.selectedCategory = "";
+
     const reader = new FileReader();
     reader.onload = (ev) => {
         parseCSV(ev.target.result);
         sessionStorage.setItem('typing_csv_data', JSON.stringify(state.allData));
         sessionStorage.setItem('typing_source', 'local');
+        sessionStorage.removeItem('typing_cat');
         updateCategoryList();
     };
-    reader.readAsText(files[0]);
+    reader.readAsText(file, 'UTF-8');
 });
 
 function parseCSV(text) {
